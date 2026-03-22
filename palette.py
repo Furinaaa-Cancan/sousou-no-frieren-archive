@@ -1,44 +1,94 @@
-"""Color palettes for Frieren pixel art characters."""
+"""Color palettes for Frieren pixel art characters - based on official designs."""
 
-# Frieren - 芙莉莲
+# Frieren - 芙莉莲 (official design)
 FRIEREN = {
-    "hair_light": (230, 232, 240),    # 银白偏淡紫
-    "hair_mid": (195, 190, 215),       # 中间色
-    "hair_dark": (160, 150, 185),      # 暗部
-    "hair_shadow": (130, 120, 160),    # 深阴影
-    "skin": (255, 235, 220),           # 肤色
-    "skin_shadow": (240, 210, 195),    # 肤色暗部
-    "skin_blush": (255, 200, 190),     # 腮红
-    "eye_green": (100, 200, 140),      # 绿色瞳孔
-    "eye_dark": (60, 150, 100),        # 瞳孔暗部
-    "eye_highlight": (255, 255, 255),  # 眼睛高光
-    "robe_white": (245, 242, 238),     # 白色法袍
-    "robe_light": (220, 215, 210),     # 法袍亮部
-    "robe_mid": (190, 185, 180),       # 法袍中间
-    "robe_shadow": (155, 148, 142),    # 法袍暗部
-    "robe_purple": (140, 120, 170),    # 紫色披肩
-    "robe_purple_dark": (110, 90, 145),# 紫色暗部
-    "robe_purple_light": (170, 155, 195), # 紫色亮部
-    "outline": (70, 60, 80),           # 轮廓线
-    "outline_soft": (110, 100, 125),   # 柔和轮廓
-    "mouth": (220, 160, 150),          # 嘴巴
-    "ear_tip": (180, 170, 200),        # 尖耳朵
-    "staff_wood": (160, 120, 80),      # 法杖木色
-    "staff_dark": (120, 85, 55),       # 法杖暗部
-    "staff_gem": (130, 220, 180),      # 法杖宝石
-    "staff_gem_glow": (180, 255, 220), # 宝石发光
+    # Hair - silver/white with slight green-blue tint
+    "hair_light": (235, 238, 245),
+    "hair_mid": (210, 215, 228),
+    "hair_dark": (180, 185, 205),
+    "hair_shadow": (150, 155, 178),
+    "hair_shine": (248, 250, 255),
+
+    # Skin
+    "skin": (255, 237, 222),
+    "skin_shadow": (242, 215, 200),
+    "skin_blush": (255, 205, 195),
+
+    # Eyes - green
+    "eye_green": (85, 190, 130),
+    "eye_light": (130, 220, 170),
+    "eye_dark": (55, 145, 95),
+    "eye_white": (255, 255, 255),
+    "eye_highlight": (255, 255, 255),
+    "eyebrow": (160, 165, 180),  # thick eyebrows
+
+    # White jacket
+    "jacket_white": (248, 245, 240),
+    "jacket_light": (235, 230, 225),
+    "jacket_mid": (215, 210, 205),
+    "jacket_shadow": (190, 185, 180),
+    "jacket_fold": (200, 195, 190),
+
+    # Gold accents / cuffs
+    "gold": (218, 180, 90),
+    "gold_light": (240, 210, 130),
+    "gold_dark": (175, 140, 60),
+    "gold_shine": (255, 235, 160),
+
+    # Skirt - white/cream
+    "skirt_white": (245, 242, 238),
+    "skirt_shadow": (220, 215, 210),
+
+    # Black belt
+    "belt": (55, 50, 55),
+    "belt_buckle": (200, 170, 80),
+
+    # Black-white striped undershirt
+    "stripe_black": (60, 55, 65),
+    "stripe_white": (240, 238, 235),
+
+    # Tights - black/dark
+    "tights": (50, 45, 55),
+    "tights_highlight": (75, 70, 80),
+
+    # Boots - brown
+    "boot": (140, 95, 65),
+    "boot_dark": (105, 70, 45),
+    "boot_light": (165, 120, 85),
+
+    # Staff - RED with gold crescent
+    "staff_red": (180, 50, 50),
+    "staff_red_dark": (140, 35, 35),
+    "staff_red_light": (210, 80, 70),
+    "staff_gold": (220, 185, 95),
+    "staff_gold_dark": (180, 145, 65),
+    "staff_orb": (200, 55, 55),       # red orb
+    "staff_orb_shine": (240, 120, 110),
+    "staff_orb_dark": (150, 35, 35),
+
+    # Outline
+    "outline": (65, 55, 75),
+    "outline_soft": (105, 95, 115),
+    "outline_hair": (140, 140, 160),
+
+    # Ears
+    "ear_inner": (255, 220, 205),
+
+    # Mouth
+    "mouth": (215, 155, 145),
+    "mouth_happy": (230, 130, 120),
 }
 
 # Fern - 费伦
 FERN = {
-    "hair_dark": (55, 40, 65),         # 深紫黑发
-    "hair_mid": (80, 60, 95),          # 中间色
-    "hair_light": (110, 85, 125),      # 亮部
-    "hair_highlight": (140, 115, 155), # 高光
+    "hair_dark": (55, 40, 65),
+    "hair_mid": (80, 60, 95),
+    "hair_light": (110, 85, 125),
+    "hair_highlight": (140, 115, 155),
     "skin": (255, 235, 220),
     "skin_shadow": (240, 210, 195),
     "skin_blush": (255, 195, 185),
-    "eye_purple": (150, 100, 180),     # 紫色瞳孔
+    "eye_purple": (150, 100, 180),
     "eye_dark": (110, 70, 145),
     "robe_white": (245, 242, 238),
     "robe_light": (220, 215, 210),
@@ -50,7 +100,7 @@ FERN = {
 
 # Stark - 修塔尔克
 STARK = {
-    "hair_red": (200, 100, 70),        # 红棕发
+    "hair_red": (200, 100, 70),
     "hair_dark": (160, 70, 45),
     "hair_light": (230, 140, 100),
     "skin": (255, 230, 210),
@@ -64,7 +114,7 @@ STARK = {
 
 # Himmel - 辛美尔
 HIMMEL = {
-    "hair_blue": (90, 130, 200),       # 蓝发
+    "hair_blue": (90, 130, 200),
     "hair_dark": (60, 95, 165),
     "hair_light": (130, 170, 230),
     "hair_highlight": (170, 200, 245),
@@ -87,4 +137,5 @@ MAGIC = {
     "particle_1": (200, 255, 230),
     "particle_2": (160, 240, 210),
     "sparkle": (255, 255, 255),
+    "orb_red_glow": (255, 130, 120),
 }
