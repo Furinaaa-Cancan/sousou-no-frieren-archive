@@ -9,12 +9,12 @@
 ```
 make_best.py          # 主入口 — 唯一需要运行的脚本
 pixelize_gif.py       # 旧版通用管线（保留但不再主用）
-convert_to_pixel.py   # 单张图片像素化工具（CLI，支�� pyxelate）
-do_convert.py         # 批量���图转换（pyxelate + 简单降采样对比）
-animate.py            # 静态像素图 → 带��画的 GIF
+convert_to_pixel.py   # 单张图片像素化工具（CLI，支持 pyxelate）
+do_convert.py         # 批量源图转换（pyxelate + 简单降采样对比）
+animate.py            # 静态像素图 → 带动画的 GIF
 generate_frieren.py   # 48x48 手绘精灵图 idle 动画
 palette.py            # 角色调色板定义
-renderer.py           # 底层渲染���具（帧创建、像素���制、GIF合成）
+renderer.py           # 底层渲染工具（帧创建、像素绘制、GIF合成）
 sprites/frieren.py    # 手绘 48x48 芙莉莲精灵图数据
 source_gifs/          # 原始动漫 GIF 素材
 source_images/        # 静态图源
@@ -25,11 +25,11 @@ output/               # 生成产物（只有 eating_best.gif 和 sleepy_best.gi
 
 - **只做两个场景**：eating 和 sleepy，不做其他
 - **统一调色板**：所有帧共享同一套 median-cut 量化色板，消除帧间闪烁
-- **全帧保留**：不做 sample_rate 丢帧，保持原始��率
-- **场景定制特效**：eating 用暖金色��笼光粒子，sleepy 用冷蓝梦幻尘埃
-- **卡哇伊层**：pastel wash（eating 暖粉 / sleepy 薰衣草）+ 十字星闪烁
-- **不要��心粒子**：用户明确不要 mini hearts
-- **智能 shimmer**��按像素亮度加权���亮区呼吸更明显
+- **全帧保留**：不做 sample_rate 丢帧，保持原始帧率
+- **场景定制特效**：eating 用暖金色灯笼光粒子，sleepy 用冷蓝梦幻尘埃
+- **卡哇伊层**：只用 pastel wash（eating 暖粉 / sleepy 薰衣草）
+- **不要叠加粒子装饰**：不要 mini hearts、不要十字星 cross sparkles
+- **智能 shimmer**：按像素亮度加权，亮区呼吸更明显
 - **每个场景只输出一个文件**：不做多变体
 
 ## Important Notes

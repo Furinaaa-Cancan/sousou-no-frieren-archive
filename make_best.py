@@ -551,7 +551,6 @@ def make_eating():
 
     # ── Kawaii layer ──
     styled = pastel_wash(styled, tint=(255, 210, 200), strength=0.06)  # warm pink
-    styled = add_cross_sparkles(styled, n_sparkles=5, seed=33)
 
     # ── Output ──
     big = upscale_clean(styled, scale=scale)
@@ -616,7 +615,6 @@ def make_sleepy():
 
     # ── Kawaii layer ──
     styled = pastel_wash(styled, tint=(220, 200, 255), strength=0.07)  # cool lavender
-    styled = add_cross_sparkles(styled, n_sparkles=4, seed=44)
 
     # ── Output ──
     big = upscale_clean(styled, scale=scale)
