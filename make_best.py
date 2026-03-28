@@ -621,11 +621,88 @@ def make_sleepy():
     save_gif(big, os.path.join(OUTPUT_DIR, "sleepy_best.gif"), durations)
 
 
+def make_scene(file, name, label, pixel_h=96, n_colors=28, saturation=1.35,
+               contrast=1.1, warmth=0, edge_str=0.2, scale=6,
+               shimmer_int=3, shimmer_spd=0.4,
+               wash_tint=(240, 230, 245), wash_str=0.05):
+    """通用场景管线 — 适合人物特写类GIF。"""
+    print("\n" + "=" * 60)
+    print(f"  {label}")
+    print("=" * 60)
+
+    path = os.path.join(SOURCE_DIR, file)
+    frames, durations = extract_all_frames(path)
+    print(f"  Source: {len(frames)} frames, {frames[0].size}")
+
+    # Build unified palette
+    print("  Building unified palette...")
+    w, h = frames[0].size
+    ratio = w / h
+    new_w = max(1, int(pixel_h * ratio))
+
+    enhanced = [enhance_frame(f.convert("RGB"), saturation=saturation,
+                              contrast=contrast, warmth=warmth)
+                for f in frames]
+    all_px = []
+    for ef in enhanced:
+        small = ef.resize((new_w, pixel_h), Image.LANCZOS)
+        all_px.append(np.array(small).reshape(-1, 3))
+    combined = np.vstack(all_px)
+
+    n_total = combined.shape[0]
+    side = int(math.ceil(math.sqrt(n_total)))
+    padded = np.zeros((side * side, 3), dtype=np.uint8)
+    padded[:n_total] = combined.clip(0, 255).astype(np.uint8)
+    tmp = Image.fromarray(padded.reshape(side, side, 3))
+    q = tmp.quantize(colors=n_colors, method=Image.Quantize.MEDIANCUT)
+    pal_data = q.getpalette()[:n_colors * 3]
+    palette = [tuple(pal_data[i:i+3]) for i in range(0, len(pal_data), 3)]
+    print(f"  Palette: {len(palette)} colors")
+
+    # Stylize
+    print("  Stylizing frames...")
+    styled = [stylize_frame(f, pixel_h=pixel_h, palette_colors=palette,
+                            saturation=saturation, contrast=contrast,
+                            warmth=warmth, edge_strength=edge_str)
+              for f in frames]
+
+    # Shimmer
+    styled = add_subtle_shimmer(styled, intensity=shimmer_int, speed=shimmer_spd)
+
+    # Pastel wash
+    styled = pastel_wash(styled, tint=wash_tint, strength=wash_str)
+
+    # Output
+    big = upscale_clean(styled, scale=scale)
+    save_gif(big, os.path.join(OUTPUT_DIR, f"{name}_best.gif"), durations)
+
+
 # ─── Main ───────────────────────────────────────────────────
 
 def main():
     make_eating()
     make_sleepy()
+
+    # 22 — 得意smug脸（室内暖色）
+    make_scene("frieren_smug.gif", "smug", "😏 Frieren Smug",
+               pixel_h=96, n_colors=28, saturation=1.3, contrast=1.1,
+               warmth=5, edge_str=0.2, scale=6,
+               wash_tint=(255, 230, 220), wash_str=0.05)
+
+    # 41 — 拿法杖叹气（户外冷色）
+    make_scene("frieren_sigh.gif", "sigh", "😮‍💨 Frieren Sigh",
+               pixel_h=96, n_colors=28, saturation=1.3, contrast=1.1,
+               warmth=-3, edge_str=0.2, scale=6,
+               wash_tint=(220, 230, 245), wash_str=0.05)
+
+    # 37 — 安静睡觉（暖色柔和）
+    make_scene("frieren_peaceful_sleep.gif", "peaceful_sleep",
+               "😴 Frieren Peaceful Sleep",
+               pixel_h=96, n_colors=24, saturation=1.2, contrast=1.05,
+               warmth=3, edge_str=0.15, scale=6,
+               shimmer_int=2, shimmer_spd=0.3,
+               wash_tint=(245, 235, 225), wash_str=0.06)
+
     print("\n" + "=" * 60)
     print("  Done! Check output/ for results.")
     print("=" * 60)
