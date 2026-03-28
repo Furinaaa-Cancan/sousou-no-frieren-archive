@@ -4,7 +4,7 @@
 
 Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリーレン)*.
 
-> Anime clips → kawaii pixel art with unified palette, scene-specific effects, pastel tint, sparkles & mini hearts.
+> Anime clips → kawaii pixel art with unified palette, scene-specific effects, pastel tint & cross sparkles.
 
 ## Gallery
 
@@ -14,7 +14,7 @@ Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリ�
   <img src="output/eating_best.gif" alt="Frieren eating at the night market" width="500">
 </p>
 
-96px | 36 colors | 19 frames | warm golden glow + cross sparkles + mini hearts
+96px | 36 colors | 19 frames | warm golden glow + pastel pink wash + cross sparkles
 
 ---
 
@@ -24,7 +24,7 @@ Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリ�
   <img src="output/sleepy_best.gif" alt="Sleepy Frieren" width="500">
 </p>
 
-96px | 32 colors | 50 frames | cool dream dust + cross sparkles + mini hearts
+96px | 32 colors | 50 frames | cool dream dust + lavender wash + cross sparkles
 
 ## How It Works
 
@@ -41,7 +41,7 @@ Anime GIF → Full Frame Extraction → Unified Palette → Stylization → Kawa
 5. **Lanczos downscale → palette mapping → subtle edge darkening**
 6. **Smart shimmer** — luminance-weighted brightness breathing
 7. **Scene particles** — warm golden glow (eating) / cool blue dream dust (sleepy)
-8. **Kawaii layer** — pastel wash + cross sparkles + floating mini pixel hearts
+8. **Kawaii layer** — pastel color wash + twinkling cross sparkles
 9. **Nearest-neighbor upscale** — clean pixel scaling at 6x
 
 ## Generate
