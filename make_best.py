@@ -1,7 +1,7 @@
 """Frieren 极致像素风 GIF — 只做两个，做到最好。
 
-eating: 夜市吃东西 — 暖光、食物质感、灯笼微光
-sleepy: 困困芙莉莲 — 冷色调、柔和呼吸、梦幻尘埃
+eating: 夜市吃东西 — 暖光、食物质感、灯笼微光、卡哇伊十字星
+sleepy: 困困芙莉莲 — 冷色调、柔和呼吸、梦幻尘埃、粉色爱心
 
 核心改进：
 - 全帧使用，不丢帧
@@ -9,6 +9,7 @@ sleepy: 困困芙莉莲 — 冷色调、柔和呼吸、梦幻尘埃
 - 更高分辨率 + 更多色数
 - 场景定制特效
 - 原始帧率保持
+- 卡哇伊层：pastel wash + 十字星闪烁 + 小爱心粒子
 """
 
 import math
@@ -266,6 +267,145 @@ def add_dream_dust(frames, n_particles=8, seed=77):
     return new_frames
 
 
+def pastel_wash(frames, tint=(255, 200, 220), strength=0.08):
+    """Overlay a very light pastel tint — gives the kawaii soft feel.
+
+    Not a color replace — just a gentle blend toward the tint color.
+    """
+    tint_arr = np.array(tint, dtype=np.float32)
+    new_frames = []
+    for f in frames:
+        arr = np.array(f).astype(np.float32)
+        arr = arr * (1.0 - strength) + tint_arr * strength
+        new_frames.append(Image.fromarray(arr.clip(0, 255).astype(np.uint8)))
+    return new_frames
+
+
+def add_cross_sparkles(frames, n_sparkles=6, seed=33):
+    """Pixel-art style cross/star sparkles (✦) that twinkle in and out.
+
+    The classic kawaii sparkle: a center pixel + 4 cross arms that
+    grow/shrink with the twinkle cycle.
+    """
+    rng = random.Random(seed)
+    w, h = frames[0].size
+    total = len(frames)
+
+    sparkles = []
+    for _ in range(n_sparkles):
+        sx = rng.randint(2, w - 3)
+        sy = rng.randint(1, h - 3)
+        phase = rng.random() * 2 * math.pi
+        speed = 0.4 + rng.random() * 0.8
+        sparkles.append((sx, sy, phase, speed))
+
+    new_frames = []
+    for i, frame in enumerate(frames):
+        f = frame.copy()
+        draw = ImageDraw.Draw(f)
+        t = i / total
+
+        for sx, sy, phase, speed in sparkles:
+            cycle = t * speed * 2 * math.pi + phase
+            alpha = (math.sin(cycle) + 1) / 2  # 0-1
+
+            if alpha < 0.2:
+                pass  # invisible
+            elif alpha < 0.5:
+                # Just center dot
+                bright = int(alpha * 2 * 255)
+                draw.point((sx, sy), fill=(255, 255, 255))
+            elif alpha < 0.75:
+                # Center + short cross (1px arms)
+                draw.point((sx, sy), fill=(255, 255, 255))
+                dim = (255, 250, 240)
+                for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                    nx, ny = sx + dx, sy + dy
+                    if 0 <= nx < w and 0 <= ny < h:
+                        draw.point((nx, ny), fill=dim)
+            else:
+                # Full cross (2px arms) — peak sparkle
+                draw.point((sx, sy), fill=(255, 255, 255))
+                for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                    nx, ny = sx + dx, sy + dy
+                    if 0 <= nx < w and 0 <= ny < h:
+                        draw.point((nx, ny), fill=(255, 255, 250))
+                for dx, dy in [(-2, 0), (2, 0), (0, -2), (0, 2)]:
+                    nx, ny = sx + dx, sy + dy
+                    if 0 <= nx < w and 0 <= ny < h:
+                        draw.point((nx, ny), fill=(255, 240, 235))
+
+        new_frames.append(f)
+    return new_frames
+
+
+def add_mini_hearts(frames, n_hearts=5, seed=55):
+    """Tiny floating pixel hearts — 3x3 pixel heart shape.
+
+    Heart shape at pixel level:
+      .X.X.
+      XXXXX
+      .XXX.
+      ..X..
+    Scaled to 3x3 for minimal size:
+      X.X
+      XXX
+      .X.
+    """
+    rng = random.Random(seed)
+    w, h = frames[0].size
+    total = len(frames)
+
+    # 3x3 heart pattern: relative offsets from center
+    heart_shape = [
+        (-1, -1), (1, -1),        # top bumps
+        (-1, 0), (0, 0), (1, 0),  # middle row
+        (0, 1),                    # bottom point
+    ]
+
+    hearts = []
+    for _ in range(n_hearts):
+        hx = rng.randint(3, w - 4)
+        hy = rng.randint(2, h - 4)
+        phase = rng.random() * 2 * math.pi
+        speed = 0.3 + rng.random() * 0.6
+        drift_y = rng.uniform(-0.5, -0.15)  # float up
+        # Pink tones
+        color = rng.choice([
+            (255, 180, 200),  # soft pink
+            (255, 160, 190),  # medium pink
+            (255, 200, 210),  # pale pink
+            (250, 150, 180),  # rose
+        ])
+        hearts.append((hx, hy, phase, speed, drift_y, color))
+
+    new_frames = []
+    for i, frame in enumerate(frames):
+        f = frame.copy()
+        draw = ImageDraw.Draw(f)
+        t = i / total
+
+        for hx, hy, phase, speed, drift_y, color in hearts:
+            cycle = t * speed * 2 * math.pi + phase
+            alpha = (math.sin(cycle) + 1) / 2
+
+            if alpha > 0.4:
+                # Drift position
+                x = int(hx + math.sin(cycle * 0.6) * 2) % w
+                y = int(hy + t * drift_y * h * 0.4)
+                y = max(1, min(h - 2, y))
+
+                c = tuple(min(255, int(ch * alpha)) for ch in color)
+
+                for dx, dy in heart_shape:
+                    px, py = x + dx, y + dy
+                    if 0 <= px < w and 0 <= py < h:
+                        draw.point((px, py), fill=c)
+
+        new_frames.append(f)
+    return new_frames
+
+
 def add_subtle_shimmer(frames, intensity=4, speed=0.4):
     """Very gentle brightness breathing — not the current jarring version."""
     new_frames = []
@@ -351,8 +491,8 @@ def save_gif(frames, output_path, durations):
 
 # ─── Scene pipelines ────────────────────────────────────────
 
-def make_eating(variants=True):
-    """夜市吃东西 — 暖光氛围。"""
+def make_eating():
+    """夜市吃东西 — 暖光氛围 + kawaii。"""
     print("\n" + "=" * 60)
     print("  🍡 Frieren Eating — Night Market")
     print("=" * 60)
@@ -409,41 +549,18 @@ def make_eating(variants=True):
     styled = add_subtle_shimmer(styled, intensity=3, speed=0.5)
     styled = add_warm_glow_particles(styled, n_particles=8, seed=42)
 
+    # ── Kawaii layer ──
+    styled = pastel_wash(styled, tint=(255, 210, 200), strength=0.06)  # warm pink
+    styled = add_cross_sparkles(styled, n_sparkles=5, seed=33)
+    styled = add_mini_hearts(styled, n_hearts=4, seed=55)
+
     # ── Output: clean (no grid) ──
     big = upscale_clean(styled, scale=scale)
     save_gif(big, os.path.join(OUTPUT_DIR, "eating_best.gif"), durations)
 
-    # ── Output: subtle grid ──
-    big_grid = upscale_with_subtle_grid(styled, scale=scale, opacity=0.06)
-    save_gif(big_grid, os.path.join(OUTPUT_DIR, "eating_best_grid.gif"), durations)
 
-    if variants:
-        # ── Higher detail variant ──
-        print("  Making HD variant (128px)...")
-        palette_hd = build_unified_palette(
-            [f.convert("RGB") for f in frames], 128, 48)
-        styled_hd = [stylize_frame(f, pixel_h=128, palette_colors=palette_hd,
-                                   saturation=1.45, contrast=1.1,
-                                   warmth=8, edge_strength=0.2)
-                     for f in frames]
-        styled_hd = add_subtle_shimmer(styled_hd, intensity=2, speed=0.4)
-        styled_hd = add_warm_glow_particles(styled_hd, n_particles=6, seed=42)
-        big_hd = upscale_clean(styled_hd, scale=4)
-        save_gif(big_hd, os.path.join(OUTPUT_DIR, "eating_best_hd.gif"), durations)
-
-        # ── Softer "chill" variant ──
-        print("  Making soft variant...")
-        styled_soft = [stylize_frame(f, pixel_h=96, palette_colors=palette,
-                                     saturation=1.25, contrast=1.05,
-                                     warmth=6, edge_strength=0.15)
-                       for f in frames]
-        styled_soft = add_subtle_shimmer(styled_soft, intensity=2, speed=0.3)
-        big_soft = upscale_clean(styled_soft, scale=6)
-        save_gif(big_soft, os.path.join(OUTPUT_DIR, "eating_best_soft.gif"), durations)
-
-
-def make_sleepy(variants=True):
-    """困困芙莉莲 — 冷色梦幻。"""
+def make_sleepy():
+    """困困芙莉莲 — 冷色梦幻 + kawaii。"""
     print("\n" + "=" * 60)
     print("  😴 Frieren Sleepy — Dreamy Winter")
     print("=" * 60)
@@ -498,45 +615,21 @@ def make_sleepy(variants=True):
     styled = add_subtle_shimmer(styled, intensity=3, speed=0.3)
     styled = add_dream_dust(styled, n_particles=6, seed=77)
 
+    # ── Kawaii layer ──
+    styled = pastel_wash(styled, tint=(220, 200, 255), strength=0.07)  # cool lavender
+    styled = add_cross_sparkles(styled, n_sparkles=4, seed=44)
+    styled = add_mini_hearts(styled, n_hearts=3, seed=66)
+
     # ── Output: clean ──
     big = upscale_clean(styled, scale=scale)
     save_gif(big, os.path.join(OUTPUT_DIR, "sleepy_best.gif"), durations)
-
-    # ── Output: subtle grid ──
-    big_grid = upscale_with_subtle_grid(styled, scale=scale, opacity=0.05)
-    save_gif(big_grid, os.path.join(OUTPUT_DIR, "sleepy_best_grid.gif"), durations)
-
-    if variants:
-        # ── HD variant ──
-        print("  Making HD variant (128px)...")
-        palette_hd = build_unified_palette(
-            [f.convert("RGB") for f in frames], 128, 44)
-        styled_hd = [stylize_frame(f, pixel_h=128, palette_colors=palette_hd,
-                                   saturation=1.25, contrast=1.05,
-                                   warmth=-5, edge_strength=0.15)
-                     for f in frames]
-        styled_hd = add_subtle_shimmer(styled_hd, intensity=2, speed=0.25)
-        styled_hd = add_dream_dust(styled_hd, n_particles=5, seed=77)
-        big_hd = upscale_clean(styled_hd, scale=4)
-        save_gif(big_hd, os.path.join(OUTPUT_DIR, "sleepy_best_hd.gif"), durations)
-
-        # ── Ultra-soft "lullaby" variant ──
-        print("  Making lullaby variant...")
-        styled_lull = [stylize_frame(f, pixel_h=96, palette_colors=palette,
-                                     saturation=1.15, contrast=1.0,
-                                     warmth=-4, edge_strength=0.12)
-                       for f in frames]
-        styled_lull = add_subtle_shimmer(styled_lull, intensity=2, speed=0.2)
-        styled_lull = add_dream_dust(styled_lull, n_particles=4, seed=88)
-        big_lull = upscale_clean(styled_lull, scale=6)
-        save_gif(big_lull, os.path.join(OUTPUT_DIR, "sleepy_best_lullaby.gif"), durations)
 
 
 # ─── Main ───────────────────────────────────────────────────
 
 def main():
-    make_eating(variants=True)
-    make_sleepy(variants=True)
+    make_eating()
+    make_sleepy()
     print("\n" + "=" * 60)
     print("  Done! Check output/ for results.")
     print("=" * 60)
