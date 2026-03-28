@@ -2,30 +2,33 @@
 
 葬送的芙莉莲 黄金乡篇 — 漫画黑白原稿 → AI上色 → 像素风
 
-> Manga B&W pages → AI colorization → pixel art stylization with golden pastel tones.
+> B&W manga pages → AI colorization with golden hint → LAB warm correction → Pyxelate pixel art.
 
 ## Pipeline
 
 ```
-B&W Manga → AI Colorization → Color Enhancement → Pixel Art
+B&W Manga → FFDNet Denoise → Golden Hint Injection → AI Colorize (768px)
+→ LAB Warm Correction → Pyxelate Pixel Art (24 colors) → Edge Darken → 6x Upscale
 ```
 
-1. **AI colorization** — manga-colorization-v2 with FFDNet denoising
-2. **Color enhancement** — saturation, contrast, sharpness boost
-3. **Lanczos downscale** — to target pixel resolution (80px height)
-4. **Median-cut quantization** — 32 color palette
-5. **Edge darkening** — neighbor-contrast based depth
-6. **Golden pastel wash** — warm golden tint for the Golden Land feel
-7. **6x nearest-neighbor upscale** — clean pixel art output
+1. **FFDNet denoising** — clean manga scan noise before colorization
+2. **Golden color hint injection** — warm golden bias (RGB 210,180,100 at 15%) via model's hint API
+3. **AI colorization** — manga-colorization-v2 at 768px resolution
+4. **LAB warm correction** — shift a*+2 b*+5 to counter model's cool/purple tendency
+5. **Pyxelate pixel art** — per-page fit, 24-color palette, Sobel edge detection, SVD
+6. **Edge darkening** — neighbor-contrast depth at 20%
+7. **6x nearest-neighbor upscale** — final pixel art output
+
+## Source Material
+
+153 pages from the Golden Land arc (Ch.81-85, 90, 95, 100), covering Macht, Denken, Gluck, and the golden city of Weise.
 
 ## Generate
 
 ```bash
-pip install Pillow numpy torch torchvision opencv-python matplotlib
+pip install Pillow numpy torch torchvision opencv-python matplotlib pyxelate tqdm
 
-# Set up manga-colorization-v2 model (see CLAUDE.md)
-# Put manga pages in golden_land_source/
-
+# Set up manga-colorization-v2 model weights (see CLAUDE.md)
 python colorize_and_pixelize.py
 ```
 

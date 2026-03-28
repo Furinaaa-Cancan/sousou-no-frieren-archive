@@ -4,3 +4,4 @@ __pycache__/
 .claude/
 manga-colorization-v2/
 golden_land_source/
+output/golden_land/

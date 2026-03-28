@@ -24,9 +24,10 @@ output/golden_land/        # 生成产物
 ## Pipeline
 
 ```
-B&W manga → AI colorization (manga-colorization-v2 + FFDNet denoise)
-→ color enhance → Lanczos downscale → MEDIANCUT 32-color quantization
-→ edge darken → golden pastel wash (240,220,180) → 6x upscale → PNG
+B&W manga → FFDNet denoise → golden hint injection (210,180,100 @ 15%)
+→ AI colorize (768px) → LAB warm correction (a*+2, b*+5)
+→ Pyxelate pixel art (24 colors, sobel=3, svd=True) → edge darken
+→ 6x NEAREST upscale → PNG
 ```
 
 ## Key Rules
@@ -35,6 +36,8 @@ B&W manga → AI colorization (manga-colorization-v2 + FFDNet denoise)
 - **修改管线后必须同步 README**
 - **漫画源文件和模型不入 git**: golden_land_source/ 和 manga-colorization-v2/ 在 .gitignore 中
 - **自动判断色彩**: 黑白图先 AI 上色再像素化，彩色图跳过上色直接像素化
+- **金色 hint 注入**: 利用模型的 update_hint() API，不是后期叠色
+- **Pyxelate 逐页 fit**: 每页独立 fit+transform，保证最佳色彩分配
 
 ## Available Source Material
 
