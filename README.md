@@ -1,55 +1,32 @@
-# Frieren Pixel Art GIFs
+# Frieren Golden Land — Manga to Pixel Art
 
-葬送的芙莉莲 像素风动画 GIF
+葬送的芙莉莲 黄金乡篇 — 漫画黑白原稿 → AI上色 → 像素风
 
-Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリーレン)*.
+> Manga B&W pages → AI colorization → pixel art stylization with golden pastel tones.
 
-> Anime clips → kawaii pixel art with unified palette, scene-specific effects & pastel tint.
-
-## Gallery
-
-### Eating in the Night Market
-
-<p align="center">
-  <img src="output/eating_best.gif" alt="Frieren eating at the night market" width="500">
-</p>
-
-96px | 36 colors | 19 frames | warm golden glow + pastel pink wash
-
----
-
-### Sleepy Frieren
-
-<p align="center">
-  <img src="output/sleepy_best.gif" alt="Sleepy Frieren" width="500">
-</p>
-
-96px | 32 colors | 50 frames | cool dream dust + lavender wash
-
-## How It Works
+## Pipeline
 
 ```
-Anime GIF → Full Frame Extraction → Unified Palette → Stylization → Kawaii Layer → Pixel Art GIF
+B&W Manga → AI Colorization → Color Enhancement → Pixel Art
 ```
 
-### Pipeline
-
-1. **Full frame extraction** — all frames preserved, original timing kept
-2. **Unified palette** — median-cut quantization across ALL frames, no inter-frame flicker
-3. **Color enhancement** — saturation, contrast, sharpness boost before downscale
-4. **Scene tone shift** — night market warm (+10), sleepy cool (-6)
-5. **Lanczos downscale → palette mapping → subtle edge darkening**
-6. **Smart shimmer** — luminance-weighted brightness breathing
-7. **Scene particles** — warm golden glow (eating) / cool blue dream dust (sleepy)
-8. **Kawaii layer** — pastel color wash (warm pink / cool lavender)
-9. **Nearest-neighbor upscale** — clean pixel scaling at 6x
+1. **AI colorization** — manga-colorization-v2 with FFDNet denoising
+2. **Color enhancement** — saturation, contrast, sharpness boost
+3. **Lanczos downscale** — to target pixel resolution (80px height)
+4. **Median-cut quantization** — 32 color palette
+5. **Edge darkening** — neighbor-contrast based depth
+6. **Golden pastel wash** — warm golden tint for the Golden Land feel
+7. **6x nearest-neighbor upscale** — clean pixel art output
 
 ## Generate
 
 ```bash
-pip install Pillow numpy
+pip install Pillow numpy torch torchvision opencv-python matplotlib
 
-python make_best.py
+# Set up manga-colorization-v2 model (see CLAUDE.md)
+# Put manga pages in golden_land_source/
+
+python colorize_and_pixelize.py
 ```
 
 ## License
