@@ -2,6 +2,3 @@ __pycache__/
 *.pyc
 .DS_Store
 .claude/
-manga-colorization-v2/
-golden_land_source/
-output/golden_land/

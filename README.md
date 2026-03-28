@@ -1,35 +1,55 @@
-# Frieren Golden Land — Manga to Pixel Art
+# Frieren Pixel Art GIFs
 
-葬送的芙莉莲 黄金乡篇 — 漫画黑白原稿 → AI上色 → 像素风
+葬送的芙莉莲 像素风动画 GIF
 
-> B&W manga pages → AI colorization with golden hint → LAB warm correction → Pyxelate pixel art.
+Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリーレン)*.
 
-## Pipeline
+> Anime clips → kawaii pixel art with unified palette, scene-specific effects & pastel tint.
+
+## Gallery
+
+### Eating in the Night Market
+
+<p align="center">
+  <img src="output/eating_best.gif" alt="Frieren eating at the night market" width="500">
+</p>
+
+96px | 36 colors | 19 frames | warm golden glow + pastel pink wash
+
+---
+
+### Sleepy Frieren
+
+<p align="center">
+  <img src="output/sleepy_best.gif" alt="Sleepy Frieren" width="500">
+</p>
+
+96px | 32 colors | 50 frames | cool dream dust + lavender wash
+
+## How It Works
 
 ```
-B&W Manga → FFDNet Denoise → Golden Hint Injection → AI Colorize (768px)
-→ LAB Warm Correction → Pyxelate Pixel Art (24 colors) → Edge Darken → 6x Upscale
+Anime GIF → Full Frame Extraction → Unified Palette → Stylization → Kawaii Layer → Pixel Art GIF
 ```
 
-1. **FFDNet denoising** — clean manga scan noise before colorization
-2. **Golden color hint injection** — warm golden bias (RGB 210,180,100 at 15%) via model's hint API
-3. **AI colorization** — manga-colorization-v2 at 768px resolution
-4. **LAB warm correction** — shift a*+2 b*+5 to counter model's cool/purple tendency
-5. **Pyxelate pixel art** — per-page fit, 24-color palette, Sobel edge detection, SVD
-6. **Edge darkening** — neighbor-contrast depth at 20%
-7. **6x nearest-neighbor upscale** — final pixel art output
+### Pipeline
 
-## Source Material
-
-153 pages from the Golden Land arc (Ch.81-85, 90, 95, 100), covering Macht, Denken, Gluck, and the golden city of Weise.
+1. **Full frame extraction** — all frames preserved, original timing kept
+2. **Unified palette** — median-cut quantization across ALL frames, no inter-frame flicker
+3. **Color enhancement** — saturation, contrast, sharpness boost before downscale
+4. **Scene tone shift** — night market warm (+10), sleepy cool (-6)
+5. **Lanczos downscale → palette mapping → subtle edge darkening**
+6. **Smart shimmer** — luminance-weighted brightness breathing
+7. **Scene particles** — warm golden glow (eating) / cool blue dream dust (sleepy)
+8. **Kawaii layer** — pastel color wash (warm pink / cool lavender)
+9. **Nearest-neighbor upscale** — clean pixel scaling at 6x
 
 ## Generate
 
 ```bash
-pip install Pillow numpy torch torchvision opencv-python matplotlib pyxelate tqdm
+pip install Pillow numpy
 
-# Set up manga-colorization-v2 model weights (see CLAUDE.md)
-python colorize_and_pixelize.py
+python make_best.py
 ```
 
 ## License
