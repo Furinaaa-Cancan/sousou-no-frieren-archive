@@ -14,17 +14,7 @@ Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリ�
   <img src="output/eating_best.gif" alt="Frieren eating at the night market" width="500">
 </p>
 
-96px | 36 colors | 19 frames | warm golden glow + pastel pink wash
-
----
-
-### Sleepy Frieren
-
-<p align="center">
-  <img src="output/sleepy_best.gif" alt="Sleepy Frieren" width="500">
-</p>
-
-96px | 32 colors | 50 frames | cool dream dust + lavender wash
+96px | 36 colors | 19 frames | warm tone + pastel pink wash
 
 ---
 
@@ -38,16 +28,6 @@ Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリ�
 
 ---
 
-### Frieren Sigh
-
-<p align="center">
-  <img src="output/sigh_best.gif" alt="Frieren sighing" width="480">
-</p>
-
-96px | 28 colors | 78 frames | cool tone + lavender wash
-
----
-
 ### Peaceful Sleep
 
 <p align="center">
@@ -55,6 +35,16 @@ Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリ�
 </p>
 
 96px | 24 colors | 47 frames | soft warm tone + cream wash
+
+---
+
+### Serie Smug Throne
+
+<p align="center">
+  <img src="output/serie_smug_best.gif" alt="Serie on her throne" width="480">
+</p>
+
+96px | 28 colors | 13 frames | warm wood tone + cream wash
 
 ## How It Works
 

@@ -547,7 +547,6 @@ def make_eating():
 
     # ── Effects ──
     styled = add_subtle_shimmer(styled, intensity=3, speed=0.5)
-    styled = add_warm_glow_particles(styled, n_particles=8, seed=42)
 
     # ── Kawaii layer ──
     styled = pastel_wash(styled, tint=(255, 210, 200), strength=0.06)  # warm pink
@@ -608,13 +607,6 @@ def make_sleepy():
                             saturation=saturation, contrast=contrast,
                             warmth=warmth, edge_strength=edge_str)
               for f in frames]
-
-    # ── Effects ──
-    styled = add_subtle_shimmer(styled, intensity=3, speed=0.3)
-    styled = add_dream_dust(styled, n_particles=6, seed=77)
-
-    # ── Kawaii layer ──
-    styled = pastel_wash(styled, tint=(220, 200, 255), strength=0.07)  # cool lavender
 
     # ── Output ──
     big = upscale_clean(styled, scale=scale)
@@ -702,6 +694,12 @@ def main():
                warmth=3, edge_str=0.15, scale=6,
                shimmer_int=2, shimmer_spd=0.3,
                wash_tint=(245, 235, 225), wash_str=0.06)
+
+    # Serie — 王座拿书（室内暖木色）
+    make_scene("serie_smug.gif", "serie_smug", "📖 Serie Smug Throne",
+               pixel_h=96, n_colors=28, saturation=1.3, contrast=1.1,
+               warmth=4, edge_str=0.2, scale=6,
+               wash_tint=(245, 235, 220), wash_str=0.05)
 
     print("\n" + "=" * 60)
     print("  Done! Check output/ for results.")
