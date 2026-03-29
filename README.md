@@ -1,76 +1,79 @@
+<div align="center">
+
 # Frieren Pixel Art GIFs
 
-葬送的芙莉莲 像素风动画 GIF
+**葬送的芙莉莲 像素风动画 GIF**
 
-Cute pixel art animated GIFs of *Frieren: Beyond Journey's End (葬送のフリーレン)*.
+Anime clips from *Frieren: Beyond Journey's End* transformed into kawaii pixel art
 
-> Anime clips → kawaii pixel art with unified palette, scene-specific effects & pastel tint.
+`unified palette` `scene-tuned color` `pastel wash` `6x nearest-neighbor upscale`
+
+<br>
+
+---
 
 ## Gallery
 
-### Eating in the Night Market
-
-<p align="center">
-  <img src="output/eating_best.gif" alt="Frieren eating at the night market" width="500">
-</p>
-
-96px | 36 colors | 19 frames | warm tone + pastel pink wash
+<table>
+<tr>
+<td align="center">
+<img src="output/eating_best.gif" width="380"><br>
+<b>Eating in the Night Market</b><br>
+<sub>96px | 36 colors | 19 frames</sub>
+</td>
+<td align="center">
+<img src="output/smug_best.gif" width="380"><br>
+<b>Smug Frieren</b><br>
+<sub>96px | 28 colors | 51 frames</sub>
+</td>
+</tr>
+<tr>
+<td align="center">
+<img src="output/peaceful_sleep_best.gif" width="380"><br>
+<b>Peaceful Sleep</b><br>
+<sub>96px | 24 colors | 47 frames</sub>
+</td>
+<td align="center">
+<img src="output/serie_smug_best.gif" width="380"><br>
+<b>Serie Smug Throne</b><br>
+<sub>96px | 28 colors | 13 frames</sub>
+</td>
+</tr>
+</table>
 
 ---
-
-### Smug Frieren
-
-<p align="center">
-  <img src="output/smug_best.gif" alt="Smug Frieren" width="480">
-</p>
-
-96px | 28 colors | 51 frames | warm tone + pastel peach wash
-
----
-
-### Peaceful Sleep
-
-<p align="center">
-  <img src="output/peaceful_sleep_best.gif" alt="Frieren peaceful sleeping" width="500">
-</p>
-
-96px | 24 colors | 47 frames | soft warm tone + cream wash
-
----
-
-### Serie Smug Throne
-
-<p align="center">
-  <img src="output/serie_smug_best.gif" alt="Serie on her throne" width="480">
-</p>
-
-96px | 28 colors | 13 frames | warm wood tone + cream wash
 
 ## How It Works
 
 ```
-Anime GIF → Full Frame Extraction → Unified Palette → Stylization → Kawaii Layer → Pixel Art GIF
+Anime GIF  -->  Extract All Frames  -->  Unified Palette (median-cut)
+    -->  Color Enhance  -->  Lanczos Downscale  -->  Palette Map
+    -->  Edge Darken  -->  Pastel Wash  -->  6x Upscale  -->  Pixel Art GIF
 ```
 
-### Pipeline
+| Step | Detail |
+|:-----|:-------|
+| Frame extraction | All frames preserved, original timing kept |
+| Unified palette | Median-cut quantization across ALL frames — no inter-frame flicker |
+| Color enhancement | Per-scene saturation, contrast, sharpness & warm/cool tone shift |
+| Downscale + palette map | Lanczos to 96px height, then snap to shared palette |
+| Edge darkening | Neighbor-contrast darkening for pixel depth |
+| Pastel wash | Scene-specific kawaii tint layer |
+| Upscale | 6x nearest-neighbor — crisp pixel scaling |
 
-1. **Full frame extraction** — all frames preserved, original timing kept
-2. **Unified palette** — median-cut quantization across ALL frames, no inter-frame flicker
-3. **Color enhancement** — saturation, contrast, sharpness boost before downscale
-4. **Scene tone shift** — warm/cool per scene
-5. **Lanczos downscale → palette mapping → subtle edge darkening**
-6. **Smart shimmer** — luminance-weighted brightness breathing
-7. **Kawaii layer** — pastel color wash per scene
-8. **Nearest-neighbor upscale** — clean pixel scaling at 6x
+---
 
-## Generate
+## Quick Start
 
 ```bash
 pip install Pillow numpy
-
 python make_best.py
 ```
 
-## License
+Output lands in `output/`.
 
-Fan art for personal/non-commercial use. Characters belong to Kanehito Yamada and Tsukasa Abe.
+---
+
+<sub>Fan art for personal/non-commercial use. Characters belong to Kanehito Yamada & Tsukasa Abe.</sub>
+
+</div>
