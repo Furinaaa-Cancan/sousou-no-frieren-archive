@@ -1,4 +1,4 @@
-# Frieren Pixel Art GIF Project
+# 葬送的芙莉莲｜作品资料与视觉素材档案
 
 ## Interaction Protocol
 
@@ -8,36 +8,8 @@
 1. **直接执行**：按照当前要求和逻辑，直接给出任务结果。
 2. **深度交互**：基于底层逻辑对原始需求进行"审慎挑战"。
 
-## Project Goal
+## 素材维护
 
-将动漫 GIF 转换为卡哇伊像素风 GIF。当前专注两个场景：eating（夜市吃东西）和 sleepy（困困芙莉莲）。
-
-## Project Structure
-
-```
-make_best.py       # 主入口 — 唯一需要运行的脚本
-source_gifs/       # 原始动漫 GIF 素材
-output/            # 生成产物（eating_best.gif / sleepy_best.gif）
-```
-
-## Key Rules
-
-- **只做两个场景**：eating 和 sleepy，不做其他
-- **不要叠加装饰粒子**：不要 mini hearts、不要十字星 cross sparkles
-- **卡哇伊层**：只用 pastel wash（eating 暖粉 / sleepy 薰衣草）
-- **统一调色板**：所有帧共享 median-cut 量化色板，消除帧间闪烁
-- **全帧保留**：不丢帧，保持原始帧率
-- **每个场景只输出一个文件**：不做多变体
-- **修改管线后必须同步 README**
-
-## Dependencies
-
-```
-Pillow numpy
-```
-
-## Generate
-
-```bash
-python make_best.py
-```
+- 将新增素材按类别放入 `assets/`，按实际内容计算 MD5。相同文件保留一份，在清单中保留各自的来源记录。
+- 更新 `assets/manifest.csv` 中的文件、标题、来源页、下载地址和 MD5，以及 `catalog/` 下对应的目录。
+- 首页数量按实际收录的唯一文件统计。官网占位图只保留资料条目和来源链接。
