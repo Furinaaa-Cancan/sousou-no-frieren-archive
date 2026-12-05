@@ -1,15 +1,14 @@
-# 葬送的芙莉莲｜作品资料与视觉素材档案
+# Frieren archive maintenance
 
-## Interaction Protocol
+## Collaboration
 
-运用第一性原理思考，拒绝经验主义和路径盲从。不要假设用户完全清楚目标，保持审慎，从原始需求和问题出发。若目标模糊请停下讨论，若目标清晰但路径非最优，请直接建议更短、更低成本的办法。
+Start from the user's goal and verifiable evidence. Ask for clarification when the objective is ambiguous. If a simpler or less costly approach would meet a clear objective, explain it directly.
 
-所有回答必须分为两个部分：
-1. **直接执行**：按照当前要求和逻辑，直接给出任务结果。
-2. **深度交互**：基于底层逻辑对原始需求进行"审慎挑战"。
+Structure responses in two parts. First give the requested result. Then examine assumptions behind the request where they affect the outcome.
 
-## 素材维护
+## Catalog updates
 
-- 将新增素材按类别放入 `assets/`，按实际内容计算 MD5。相同文件保留一份，在清单中保留各自的来源记录。
-- 更新 `assets/manifest.csv` 中的文件、标题、来源页、下载地址和 MD5，以及 `catalog/` 下对应的目录。
-- 首页数量按实际收录的唯一文件统计。官网占位图只保留资料条目和来源链接。
+- File new materials by category under `assets/`. Calculate the MD5 digest from the downloaded bytes. Keep one file per digest and record each source that uses it.
+- Update `assets/manifest.csv` with the path, title, source page, download URL, and MD5. Update the corresponding catalog and both READMEs.
+- Count unique local files in the image totals. Record publisher placeholders as catalog entries. If an identical listing or the manufacturer supplies a photograph, identify that source in the product record.
+- Write editorial descriptions in English or Japanese. Preserve original Japanese names and credits.

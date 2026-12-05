@@ -1,23 +1,25 @@
-# 来源与收录范围
+# Sources and coverage
 
-本次归档于 2026 年 12 月 4 日核对。下表给出各目录的来源及本地保存范围。官网后续更新、已下架页面和其他地区发行的物料不计入本次覆盖统计。
+This inventory records the public material checked on December 4, 2026. A catalog entry may describe several views of one item, or point to material hosted by its publisher. The file manifest records each locally archived image and its source.
 
-| 来源 | 本次收录 |
+| Source | Coverage |
 | --- | --- |
-| [动画官网角色目录](https://frieren-anime.jp/character/) | 两个阵营目录下的角色详情、立绘、表情与场景图。 |
-| [第一季分集页](https://frieren-anime.jp/story/1st/) · [第二季分集页](https://frieren-anime.jp/story/2nd/) | 第 1–38 话逐话收录官网分集图集。保留官网组图顺序。 |
-| [动画特别企划](https://frieren-anime.jp/special/) | 画廊、海报、片尾与倒计时插画、头像、魔法图鉴、地图、日历，以及 AnimeJapan 2026 活动物料。采访、短篇小说和特别上映资料可从本表下方阅读。 |
-| [动画商品目录](https://frieren-anime.jp/goods/) | 商品记录保留日文原名、类别、详情页、预览图地址和已归档的本地路径。仅有待公布图的条目标记为 `publisher_placeholder`。 |
-| [动画书目](https://frieren-anime.jp/books/) · [小学馆关联书目](https://websunday.net/frieren_alllist/) · [原作介绍](https://websunday.net/work/708/) | 作品书影、出版社书目、试读入口，以及原作角色资料链接。 |
-| [动画音乐](https://frieren-anime.jp/music/) · [影碟](https://frieren-anime.jp/bddvd/) | 两季主题曲和原声发行页的唱片封面、各卷影碟包装与店铺特典公开图。 |
-| [动画影像](https://frieren-anime.jp/movie/) · [迷你动画](https://frieren-anime.jp/special/dchara/) · [谈话节目](https://frieren-anime.jp/special/talkmagic/) | 视频入口与缩略图。点开视频目录中的链接即可前往原发布频道。 |
-| [制作人员与声优](https://frieren-anime.jp/staffcast/) · [新闻](https://frieren-anime.jp/news/) | 官网分季署名表与新闻目录。 |
-| [Heart of the Cards 卡牌目录](https://www.heartofthecards.com/code/cardlist.html?pagetype=ws) · [Encore Decks](https://www.encoredecks.com/) | 以卡号逐条收录四个芙莉莲日版 Weiß Schwarz 产品目录及可取得的卡面，英文名称采用 Heart of the Cards 的译名，卡图逐张匹配 Encore Decks 的日版卡号。 |
-| [动画官网](https://frieren-anime.jp/) · [Google Fonts](https://github.com/google/fonts) | 官网引用的两种字体及相应授权文件。配色表按存档立绘的可见像素提取。 |
+| [Anime character directory](https://frieren-anime.jp/character/) | Character and creature profiles, full-length artwork, and portraits from both groups. |
+| [Season 1](https://frieren-anime.jp/story/1st/) and [season 2](https://frieren-anime.jp/story/2nd/) | Episode stills for episodes 1–38, in gallery order. |
+| [Anime special features](https://frieren-anime.jp/special/) | Promotional artwork, posters, ending and countdown illustrations, icons, magic stills, maps, calendars, and AnimeJapan 2026 materials. |
+| [Anime merchandise](https://frieren-anime.jp/goods/) and [TOKOTOYZ](https://tokotoyz.jp/products/fr02) | The goods catalog retains each original listing. Where its preview was a placeholder, the image source column identifies an identical official listing or the manufacturer. |
+| [Anime book list](https://frieren-anime.jp/books/), [publisher bibliography](https://websunday.net/frieren_alllist/), and [manga profile](https://websunday.net/work/708/) | Book covers, publication records, official reading samples, and manga character references. |
+| [Music](https://frieren-anime.jp/music/) and [disc releases](https://frieren-anime.jp/bddvd/) | Record sleeves, disc packaging, and retailer bonus artwork from both seasons. |
+| [Video](https://frieren-anime.jp/movie/), [short animation](https://frieren-anime.jp/special/dchara/), and [talk programs](https://frieren-anime.jp/special/talkmagic/) | Program titles, channel links, and thumbnails. |
+| [Staff and cast](https://frieren-anime.jp/staffcast/) and [news](https://frieren-anime.jp/news/) | Season credits and dated announcements. The campaign catalog links images to individual exhibition, concert, and partnership announcements. |
+| [Vermeer exhibition](https://vermeer2026.exhibit.jp/collaborations/) | Exhibition artwork for the collaboration with *Frieren*. |
+| [MADHOUSE production gallery](https://madhouse.co.jp/special/frieren-anime2/) | Episode, position within the studio gallery, and Japanese credit for each entry in its season 2 key-animation feature. The images and line tests can be viewed at MADHOUSE. |
+| [Heart of the Cards](https://www.heartofthecards.com/code/cardlist.html?pagetype=ws) and [Encore Decks](https://www.encoredecks.com/) | Card numbers and names for four Japanese Weiß Schwarz products, matched to card images by number. English names follow Heart of the Cards. |
+| [Anime website](https://frieren-anime.jp/) and [Google Fonts](https://github.com/google/fonts) | The fonts used on the anime website and their licenses. The six-color palettes were sampled from archived character artwork. |
 
-## 延伸阅读
+## Further reading
 
-- 原作、动画与授权资料可查阅[小学馆作品介绍](https://websunday.net/work/708/)、[官方动画指南书](https://shogakukan-comic.jp/news/51699)及[小学馆集英社制作作品页](https://www.shopro.co.jp/license/title/773/)。
-- 制作背景与衍生阅读可查阅[动画官方访谈](https://frieren-anime.jp/special/interview/)和[官方短篇小说](https://frieren-anime.jp/special/novel/)。
-- 活动资料可查阅[第一季回顾特别上映](https://frieren-anime.jp/special/screening/)和[AnimeJapan 2026 专题](https://frieren-anime.jp/special/aj2026/)。
-- 联动卡面与周边可继续查阅[Cygames 联动专题](https://collaboration.shadowverse-wb.com/frieren/ja/)和[小学馆官方商店](https://lifetunes-mall.jp/shop/r/r4010C5/)。
+- [Official anime guidebook](https://shogakukan-comic.jp/news/51699) and [Shogakukan-Shueisha Productions series profile](https://www.shopro.co.jp/license/title/773/).
+- [Production interviews](https://frieren-anime.jp/special/interview/) and [official short fiction](https://frieren-anime.jp/special/novel/).
+- [Season 1 retrospective screenings](https://frieren-anime.jp/special/screening/) and [AnimeJapan 2026](https://frieren-anime.jp/special/aj2026/).
+- [Cygames collaboration](https://collaboration.shadowverse-wb.com/frieren/ja/) and [Shogakukan's merchandise store](https://lifetunes-mall.jp/shop/r/r4010C5/).
