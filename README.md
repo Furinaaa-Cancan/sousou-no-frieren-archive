@@ -12,7 +12,7 @@ A fan-maintained collection of artwork and references for *Frieren: Beyond Journ
 
 ## Image collections
 
-The archive holds **3,213 distinct image files** as of December 4, 2026. Counts refer to files on disk. A product or source page can share an image with another entry.
+The archive holds **3,511 distinct image files** as of December 4, 2026. Counts refer to files on disk. A product or source page can share an image with another entry.
 
 | Collection | Images | Browse |
 | --- | ---: | --- |
@@ -26,9 +26,11 @@ The archive holds **3,213 distinct image files** as of December 4, 2026. Counts 
 | Exhibitions, concerts, and collaborations | 101 | [Campaign artwork and source pages](catalog/campaigns.csv) |
 | Weiß Schwarz cards | 751 | [Card catalog](catalog/cards.csv) |
 | Video thumbnails | 98 | [Trailers, opening and ending sequences, shorts, and talks](catalog/videos.csv) |
+| Design announcements and product photography | 298 | [Character designs, scale figures, and acrylic stands](catalog/visual-references.md) |
 
 ## Finding a reference
 
+- **Character and costume references.** The [visual reference index](catalog/visual-references.md) groups character reveals by announcement, Design COCO figures by edition, and CRUX and AMNIBUS acrylic stands by product. It also links to Banpresto’s prize galleries.
 - **Animation production.** The [MADHOUSE index](catalog/production.csv) identifies 152 gallery entries for episodes 29–38, including key animation, layout drawings, and animation director corrections. Each row gives its position and Japanese credit, with a link to the episode section on the studio’s site.
 - **Merchandise.** All 973 [official product listings](catalog/goods.csv) have a local photograph. Two listings use images from identical product pages. The FizzBuddy bath ball has four manufacturer photos. See `image_source_page` for the source of each match.
 - **Books and cards.** Search 53 [publication records](catalog/publications.csv) by title or ISBN, or 751 [Japanese Weiß Schwarz cards](catalog/cards.csv) by card number. The four card sets retain Japanese names, English translations, and the sample markings on their source images.

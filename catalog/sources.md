@@ -16,6 +16,10 @@ This inventory records the public material checked on December 4, 2026. A catalo
 | [MADHOUSE production gallery](https://madhouse.co.jp/special/frieren-anime2/) | Episode, position within the studio gallery, and Japanese credit for each entry in its season 2 key-animation feature. The images and line tests can be viewed at MADHOUSE. |
 | [Heart of the Cards](https://www.heartofthecards.com/code/cardlist.html?pagetype=ws) and [Encore Decks](https://www.encoredecks.com/) | Card numbers and names for four Japanese Weiß Schwarz products, matched to card images by number. English names follow Heart of the Cards. |
 | [Anime website](https://frieren-anime.jp/) and [Google Fonts](https://github.com/google/fonts) | The fonts used on the anime website and their licenses. The six-color palettes were sampled from archived character artwork. |
+| [Anime announcements](https://frieren-anime.jp/news/) | Selected character-design reveals, cast visuals, and release illustrations. |
+| [Design COCO](https://coco-store.jp/products/12) | Gallery photographs from the *Anime Anniversary Edition* and *Art Nouveau Style* figure releases. |
+| [CRUX](https://www.crux-onlinestore.com/shopbrand/ct180) and [AMNIBUS](https://amnibus.com/products/title/1183) | Product photographs from the manufacturers’ Frieren acrylic stand catalogs. |
+| [Banpresto](https://bsp-prize.jp/title/IP00004951/) | Publisher-hosted galleries for Frieren prize figures, plush toys, and related items. |
 
 ## Further reading
 
@@ -23,3 +27,5 @@ This inventory records the public material checked on December 4, 2026. A catalo
 - [Production interviews](https://frieren-anime.jp/special/interview/) and [official short fiction](https://frieren-anime.jp/special/novel/).
 - [Season 1 retrospective screenings](https://frieren-anime.jp/special/screening/) and [AnimeJapan 2026](https://frieren-anime.jp/special/aj2026/).
 - [Cygames collaboration](https://collaboration.shadowverse-wb.com/frieren/ja/) and [Shogakukan's merchandise store](https://lifetunes-mall.jp/shop/r/r4010C5/).
+
+The manga’s official account also published a [Frieren and Fern phone wallpaper](https://x.com/FRIEREN_PR/status/1724359270064664887).
